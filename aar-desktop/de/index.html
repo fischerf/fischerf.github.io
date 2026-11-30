@@ -89,14 +89,14 @@
   <div class="wrap hero-grid">
     <div>
       <div class="hero-badge reveal">
-        <span class="dot">●</span> windows 11 + linux &nbsp;·&nbsp; v0.1.4 Vorschau &nbsp;·&nbsp; läuft lokal &nbsp;·&nbsp; made in the EU &nbsp;·&nbsp; basiert auf <a href="/aar/">aar</a>
+        <span class="dot">●</span> windows 11 + linux &nbsp;·&nbsp; v0.1.6 Vorschau &nbsp;·&nbsp; läuft lokal &nbsp;·&nbsp; made in the EU &nbsp;·&nbsp; basiert auf <a href="/aar/">aar</a>
       </div>
       <h1 class="reveal">Ein kleiner Adler, der dir<br/>am PC <em>wirklich Arbeit abnimmt.</em></h1>
       <p class="hero-sub reveal">
         Aar Desktop bringt einen <a href="/aar/">KI-Agenten</a> als freundliches Maskottchen in die Ecke deines Bildschirms.
-        Rede ganz natürlich mit ihm &ndash; er öffnet Programme, klickt und tippt für dich, liest deine Dokumente,
+        Rede ganz natürlich mit ihm &ndash; er öffnet Programme, klickt und tippt für dich (sobald du das einschaltest), liest deine Dokumente,
         findet Fotos nach ihrem Inhalt und <strong>fragt, bevor er etwas verändert</strong>.
-        Gemacht für Menschen, die nie ein Terminal öffnen würden. Die KI kann lokal auf deinem PC laufen, aber auch Cloud-Anbieter wie OpenAI, Anthropic und Gemini werden unterstützt.
+        Gemacht für Menschen, die nie ein Terminal öffnen würden. Die KI kann lokal auf deinem PC laufen, aber auch Cloud-Anbieter wie OpenAI, Anthropic und Gemini werden unterstützt &ndash; oder du lässt Claude Code, Codex oder Gemini CLI antworten.
       </p>
       <div class="preview-note reveal"><b>⚠ Frühe Vorschau.</b> Das ist eine frühe Version, und sie enthält Fehler. Ein Agent, der klickt, tippt und Dateien schreibt, kann Fehler machen, die sich schwer rückgängig machen lassen &ndash; probier ihn erstmal in einer <strong>virtuellen Maschine oder Windows Sandbox</strong> aus.</div>
       <div class="install-box reveal">
@@ -109,35 +109,35 @@
         <div class="ipanel on" id="tab-setup">
           <div class="icomment"># pro Benutzer, ohne Adminrechte — bringt aar + Python mit</div>
           <div class="iline" onclick="copyCmd(this)" title="zum Kopieren klicken">
-            <span class="ps">&gt;</span><span class="ic">Aar_0.1.4_x64-setup.exe</span><button class="copy-btn">kopieren</button>
+            <span class="ps">&gt;</span><span class="ic">Aar_0.1.6_x64-setup.exe</span><button class="copy-btn">kopieren</button>
           </div>
         </div>
         <div class="ipanel" id="tab-appimage">
           <div class="icomment"># Linux-Vorschau, bringt aar + Python mit — andere Programme fernsteuern (klicken, tippen) geht bisher nur unter Windows</div>
           <div class="icomment"># eine Datei für jede Distribution (startet sie nicht: Paket libfuse2 installieren)</div>
           <div class="iline" onclick="copyCmd(this)" title="zum Kopieren klicken">
-            <span class="ps">$</span><span class="ic">curl -LO https://github.com/fischerf/aar-desktop/releases/download/v0.1.4/Aar_0.1.4_amd64.AppImage &amp;&amp; chmod +x Aar_0.1.4_amd64.AppImage &amp;&amp; ./Aar_0.1.4_amd64.AppImage</span><button class="copy-btn">kopieren</button>
+            <span class="ps">$</span><span class="ic">curl -LO https://github.com/fischerf/aar-desktop/releases/download/v0.1.6/Aar_0.1.6_amd64.AppImage &amp;&amp; chmod +x Aar_0.1.6_amd64.AppImage &amp;&amp; ./Aar_0.1.6_amd64.AppImage</span><button class="copy-btn">kopieren</button>
           </div>
         </div>
         <div class="ipanel" id="tab-rpm">
           <div class="icomment"># Linux-Vorschau, bringt aar + Python mit — andere Programme fernsteuern (klicken, tippen) geht bisher nur unter Windows</div>
           <div class="icomment"># Fedora — openSUSE: zypper statt dnf</div>
           <div class="iline" onclick="copyCmd(this)" title="zum Kopieren klicken">
-            <span class="ps">$</span><span class="ic">sudo dnf install https://github.com/fischerf/aar-desktop/releases/download/v0.1.4/Aar-0.1.4-1.x86_64.rpm</span><button class="copy-btn">kopieren</button>
+            <span class="ps">$</span><span class="ic">sudo dnf install https://github.com/fischerf/aar-desktop/releases/download/v0.1.6/Aar-0.1.6-1.x86_64.rpm</span><button class="copy-btn">kopieren</button>
           </div>
         </div>
         <div class="ipanel" id="tab-targz">
           <div class="icomment"># Linux-Vorschau, bringt aar + Python mit — andere Programme fernsteuern (klicken, tippen) geht bisher nur unter Windows</div>
           <div class="icomment"># nach ~ entpacken und ins Anwendungsmenü eintragen</div>
           <div class="iline" onclick="copyCmd(this)" title="zum Kopieren klicken">
-            <span class="ps">$</span><span class="ic">curl -L https://github.com/fischerf/aar-desktop/releases/download/v0.1.4/Aar_0.1.4_x86_64.tar.gz | tar -xz -C ~ &amp;&amp; ~/Aar_0.1.4_x86_64/install.sh</span><button class="copy-btn">kopieren</button>
+            <span class="ps">$</span><span class="ic">curl -L https://github.com/fischerf/aar-desktop/releases/download/v0.1.6/Aar_0.1.6_x86_64.tar.gz | tar -xz -C ~ &amp;&amp; ~/Aar_0.1.6_x86_64/install.sh</span><button class="copy-btn">kopieren</button>
           </div>
         </div>
       </div>
       <div class="btn-row hero-dl reveal">
-        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.4/Aar_0.1.4_x64-setup.exe" class="btn btn-primary">v0.1.4 herunterladen</a>
-        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.4" class="btn btn-ghost" target="_blank" rel="noopener">Versionshinweise</a>
-        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.4" class="btn btn-ghost" target="_blank" rel="noopener">Linux (Vorschau)</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.6/Aar_0.1.6_x64-setup.exe" class="btn btn-primary">v0.1.6 herunterladen</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.6" class="btn btn-ghost" target="_blank" rel="noopener">Versionshinweise</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.6" class="btn btn-ghost" target="_blank" rel="noopener">Linux (Vorschau)</a>
       </div>
     </div>
     <div class="hero-mascot reveal" aria-hidden="true">
@@ -179,15 +179,15 @@
       ohne Einstellungen, vor denen man Angst haben muss.
     </p>
     <div class="diff-grid reveal">
-      <div class="diff-card"><div class="ico">🖱️</div><h3>Bedient deine Programme</h3><p>Liest Fenster, startet Programme, klickt und tippt per UI Automation. Edge, Paint, Explorer, Office &ndash; was eben auf dem PC ist.</p></div>
+      <div class="diff-card"><div class="ico">🖱️</div><h3>Bedient deine Programme</h3><p>Liest Fenster, startet Programme, klickt und tippt per UI Automation &ndash; erst, wenn du es mit 🖱 einschaltest, für jedes Gespräch neu. Dein eigener Browser braucht ein zweites Ja.</p></div>
       <div class="diff-card"><div class="ico">✋</div><h3>Fragt vorher</h3><p>Vor jeder Änderung eine Erlaubnis-Karte: erlauben, ablehnen, immer erlauben. Oder das Gespräch auf „nur lesen“ stellen.</p></div>
       <div class="diff-card"><div class="ico">🏠</div><h3>Datenschutz eingebaut</h3><p>Läuft mit Ollama auf deinem PC &ndash; keine Cloud, kein Konto, keine Telemetrie. Der Einrichtungsassistent prüft Arbeitsspeicher und Grafikkarte und lädt ein passendes Modell.</p></div>
       <div class="diff-card"><div class="ico">🖼️</div><h3>Findet deine Fotos</h3><p>„Alle Fotos mit Tischen“ &ndash; ein Bildmodell beschreibt jedes Foto einmal in einen lokalen Index. Vorschaubilder direkt im Chat.</p></div>
       <div class="diff-card"><div class="ico">👁️</div><h3>Schaut sich Bilder an</h3><p>Bild hineinziehen, einfügen oder per 📎 anhängen und fragen. Die App verkleinert es vorher und schickt es an ein beliebiges Bildmodell.</p></div>
       <div class="diff-card"><div class="ico">🧩</div><h3>Erweiterungen, ehrlich erklärt</h3><p>aar-Erweiterungen aus der Registry installieren. Jede sagt, was sie verändert &ndash; aus geprüften Hinweisen und aus dem, worin sie sich wirklich einklinkt.</p></div>
-      <div class="diff-card"><div class="ico">🔌</div><h3>Werkzeug-Server (MCP)</h3><p>Katalog mit einem Klick: Webseiten lesen, PDF/Word/Excel lesen, Playwright, Chrome DevTools, Gedächtnis &ndash; oder ein eigener Befehl / eine eigene URL.</p></div>
+      <div class="diff-card"><div class="ico">🔌</div><h3>Werkzeug-Server (MCP)</h3><p>Katalog mit einem Klick: Webseiten lesen, PDF/Word/Excel lesen, Playwright, Chrome DevTools, Gedächtnis &ndash; oder ein eigener Befehl / eine eigene URL. Der Einrichtungsassistent bietet gleich vier nützliche an.</p></div>
       <div class="diff-card"><div class="ico">📄</div><h3>Neue Dateien griffbereit</h3><p>Eine Datei, die aar erstellt hat, erscheint unter der Antwort mit <em>Öffnen</em> und <em>Im Ordner zeigen</em>.</p></div>
-      <div class="diff-card"><div class="ico">🌍</div><h3>Drei Sprachen</h3><p>Deutsch, English, 简体中文 &ndash; folgt Windows, auch im Tray-Menü und in Meldungen.</p></div>
+      <div class="diff-card"><div class="ico">🤖</div><h3>Andere KI-Agenten</h3><p>Experimentell: Claude Code, Codex, Gemini CLI, Copilot, goose &hellip; antworten lassen &ndash; jeder Agent, der ACP spricht, mit denselben Desktop-Werkzeugen und der Fotosuche.</p></div>
       <div class="diff-card"><div class="ico">🦅</div><h3>Ein Maskottchen mit Gefühlen</h3><p>Zehn Stimmungen: zuhören, nachdenken, arbeiten, fragen, sich freuen&hellip; Du siehst auf einen Blick, was aar gerade macht.</p></div>
       <div class="diff-card"><div class="ico">⌨️</div><h3>Immer da</h3><p>Symbol im Infobereich, globales Tastenkürzel <code>Strg+Alt+A</code>, startet mit Windows, merkt sich, wo du ihn hingestellt hast.</p></div>
       <div class="diff-card"><div class="ico">🔍</div><h3>Keine Blackbox</h3><p>Werkzeugdetails einen Klick entfernt, Gesprächsverläufe und Protokoll unter „Fehlersuche“, Versionsinfo zum Kopieren.</p></div>
@@ -208,8 +208,8 @@
         <div class="tour-text">
           <h3><span class="n">01</span>Bedient die Programme, die du hast</h3>
           <span class="quote">„Öffne Paint und male einen Sonnenuntergang über dem Meer“</span>
-          <p>Der mitgelieferte Windows-Desktop-Server lässt aar Fenster und Bedienelemente sehen wie ein Bildschirmleser &ndash; und dann klicken, tippen und ziehen.</p>
-          <ul><li>Fenster- und Knopfnamen statt Handles</li><li>Bildschirmfotos, wenn er hinschauen muss</li><li>mit einem Häkchen abschaltbar</li></ul>
+          <p>Der mitgelieferte Windows-Desktop-Server lässt aar Fenster und Bedienelemente sehen wie ein Bildschirmleser &ndash; und dann klicken, tippen und ziehen. In jedem neuen Gespräch ist das aus, bis du 🖱 drückst oder mit <em>Einschalten und weitermachen</em> antwortest.</p>
+          <ul><li>Fenster- und Knopfnamen statt Handles</li><li>Bildschirmfotos, wenn er hinschauen muss</li><li>dein Browser mit deinen Anmeldungen bleibt gesperrt, bis du ihn erlaubst</li><li>das Aar-Fenster selbst ist immer tabu</li></ul>
         </div>
       </div>
 
@@ -264,7 +264,7 @@
         <div class="screen"><img src="../img/de/setup.webp" alt="Der Einrichtungsassistent empfiehlt ein Modell" loading="lazy" width="1600" height="1200"/></div>
         <div class="tour-text">
           <h3><span class="n">07</span>Mit einem Klick eingerichtet</h3>
-          <p>Auf einem neuen PC öffnet sich der Assistent von selbst: Er prüft Arbeitsspeicher und den echten Grafikspeicher, empfiehlt ein Modell, installiert Ollama still und lädt das Modell mit Fortschrittsanzeige herunter.</p>
+          <p>Auf einem neuen PC öffnet sich der Assistent von selbst: Er prüft Arbeitsspeicher und den echten Grafikspeicher, empfiehlt ein Modell, installiert Ollama still und lädt das Modell mit Fortschrittsanzeige herunter. Vier Werkzeuge sind schon angehakt: im Internet nachsehen (in einem eigenen Browserfenster, ohne deine Anmeldungen), Gedächtnis, Uhrzeit und Dokumente lesen.</p>
         </div>
       </div>
 
@@ -286,7 +286,7 @@
     <h2 class="sec-title reveal">Eine dünne Hülle um aar.</h2>
     <p class="sec-desc reveal">
       Tauri 2 (Rust + WebView2), eine TypeScript-Oberfläche ohne Framework und aar, das über stdio das Agent Client Protocol spricht.
-      Der Installer bringt sein eigenes Python mit aar mit &ndash; nichts einzurichten.
+      Der Installer bringt sein eigenes Python mit aar mit &ndash; nichts einzurichten. Statt aar kann auch ein anderer ACP-Agent (Claude Code, Codex, Gemini CLI&hellip;) hinter demselben Adler antworten.
     </p>
 <pre class="arch reveal"><span class="a">aar-desktop.exe</span>  <span class="c">(tauri)</span>                              <span class="a">aar</span>  <span class="c">(mitgeliefertes python 3.13)</span>
  ├─ ui  <span class="c">(webview2, ts)</span>    ── invoke/events ──┐    python -m agent.transports.cli acp
@@ -304,7 +304,7 @@
     <div class="step reveal">
       <div class="step-num"><span>01</span> Installer starten</div>
       <div class="term">
-        <div class="ln"><span class="ps">&gt;</span><span class="tc">Aar_0.1.4_x64-setup.exe</span></div>
+        <div class="ln"><span class="ps">&gt;</span><span class="tc">Aar_0.1.6_x64-setup.exe</span></div>
         <div class="ok">✓ installiert nach %LOCALAPPDATA%\Aar &mdash; ohne Adminrechte</div>
       </div>
       <div class="step-note">Pro Benutzer. Bringt aar, Python und den Windows-Desktop-Server mit. <code>/S</code> installiert ohne Rückfragen. Probier es erstmal in einer VM oder der Windows Sandbox aus.</div>
@@ -347,13 +347,15 @@
     <div class="sec-label reveal">faq</div>
     <h2 class="sec-title reveal">Gute Fragen.</h2>
     <details class="reveal"><summary>Verlassen meine Daten den PC?</summary>
-      <p>Nicht mit der Standardeinrichtung: Das Modell läuft in Ollama auf deinem Rechner, Gespräche und der Fotoindex werden lokal gespeichert. Das macht einen DSGVO-konformen Einsatz leicht. Aar Desktop sammelt keine Nutzungsdaten und sucht nicht nach Updates; von sich aus geht es nur online, um beim Einrichten Ollama und das Modell herunterzuladen und um die Liste der Erweiterungen zu laden. Wenn du aar mit einem Cloud-Anbieter verbindest, sieht dieser Anbieter, was du schickst. Entwickelt in der EU, Open Source &ndash; du kannst jede Zeile nachlesen.</p></details>
+      <p>Nicht mit der Standardeinrichtung: Das Modell läuft in Ollama auf deinem Rechner, Gespräche und der Fotoindex werden lokal gespeichert. Das macht einen DSGVO-konformen Einsatz leicht. Aar Desktop sammelt keine Nutzungsdaten und sucht nicht nach Updates; von sich aus geht es nur online, um beim Einrichten Ollama und das Modell herunterzuladen und um die Liste der Erweiterungen zu laden. Wenn du aar mit einem Cloud-Anbieter verbindest, sieht dieser Anbieter, was du schickst &ndash; und andere Agenten wie Claude Code oder Codex schicken, was sie lesen, an ihren eigenen Anbieter. Entwickelt in der EU, Open Source &ndash; du kannst jede Zeile nachlesen.</p></details>
     <details class="reveal"><summary>Kann er etwas kaputt machen?</summary>
-      <p>Jede Änderung &ndash; Dateien schreiben, Befehle ausführen, in Programmen klicken &ndash; braucht vorher dein OK, außer du wählst „Ohne Nachfrage arbeiten“. „Nur lesen“ verhindert Änderungen ganz. Trotzdem: Das ist eine frühe Vorschau mit Fehlern &ndash; probier sie erstmal in einer VM oder der Windows Sandbox aus.</p></details>
+      <p>Programme bedienen ist in jedem neuen Gespräch aus, bis du es einschaltest; auch dann bleibt dein eigener Browser gesperrt, bis du ihn zusätzlich erlaubst, und im eigenen Fenster kann Aar nie klicken. Jede Änderung &ndash; Dateien schreiben, Befehle ausführen, in Programmen klicken &ndash; braucht vorher dein OK, außer du wählst „Ohne Nachfrage arbeiten“. „Nur lesen“ verhindert Änderungen ganz. Trotzdem: Das ist eine frühe Vorschau mit Fehlern &ndash; probier sie erstmal in einer VM oder der Windows Sandbox aus.</p></details>
     <details class="reveal"><summary>Wer haftet, wenn etwas schiefgeht?</summary>
       <p>Die Nutzung erfolgt auf eigene Gefahr. Aar Desktop ist kostenlose Open-Source-Software und wird unter der <a href="https://github.com/fischerf/aar-desktop/blob/main/LICENSE" target="_blank" rel="noopener">Apache-Lizenz 2.0</a> „wie besehen“ ohne Gewährleistung bereitgestellt. Prüf jede Erlaubnisanfrage, mach Sicherungen und halte produktive Daten davon fern.</p></details>
     <details class="reveal"><summary>Ich nutze aar schon im Terminal / in VS Code.</summary>
-      <p>Prima &ndash; trag unter Einstellungen → Erweitert → Agent-Programm dein <code>aar</code> ein. Erweiterungen und Werkzeug-Server werden dann für dieses Python installiert, Sitzungen und Konfiguration teilen sich beide.</p></details>
+      <p>Prima &ndash; trag unter Einstellungen → Erweitert → Agent-Programm dein <code>aar</code> ein. Erweiterungen und Werkzeug-Server werden dann für dieses Python installiert, Sitzungen und Konfiguration teilen sich beide. Programme bedienen braucht ein aar mit dem Schalter je Gespräch (das mitgelieferte hat ihn); mit einem älteren aar werden die Desktop-Werkzeuge nicht angeboten.</p></details>
+    <details class="reveal"><summary>Kann ich stattdessen Claude Code, Codex oder Gemini CLI nutzen?</summary>
+      <p>Ja, als Experiment. Installierte Agenten erscheinen im Einrichtungsassistenten (<em>Anderer Agent</em>) und unter Einstellungen → Allgemein; Adapter werden automatisch eingerichtet. Unterstützt: Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, pi, Hermes Agent, goose, OpenCode, Qwen Code, Cursor Agent, Kimi, Mistral Vibe &ndash; oder jedes Programm, das ACP spricht. Sie bekommen die Desktop-Werkzeuge, Werkzeug-Server und die Fotosuche; Anmeldung, Modell und Kosten verwaltest du im Agenten selbst.</p></details>
     <details class="reveal"><summary>Erkennt er Personen auf Fotos?</summary>
       <p>Nein. Die Fotosuche beschreibt, was auf einem Foto ist (Gegenstände, Anzahl der Personen, Ort, Text), macht aber keine Gesichtserkennung.</p></details>
     <details class="reveal"><summary>Welche Systeme?</summary>
@@ -369,7 +371,7 @@
       <p>Aar Desktop basiert auf aar &ndash; Open Source, Apache 2.0.</p>
       <p class="cta-warn">Frühe Vorschau &ndash; probier sie erstmal in einer virtuellen Maschine oder Windows Sandbox aus.</p>
       <div class="btn-row">
-        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.4/Aar_0.1.4_x64-setup.exe" class="btn btn-primary">herunterladen</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.6/Aar_0.1.6_x64-setup.exe" class="btn btn-primary">herunterladen</a>
         <a href="/aar/" class="btn btn-ghost">über aar</a>
         <a href="https://discord.gg/xYJNHJV7Bh" class="btn btn-ghost" target="_blank" rel="noopener">Discord</a>
       </div>

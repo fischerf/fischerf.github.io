@@ -101,14 +101,14 @@
   <div class="wrap hero-grid">
     <div>
       <div class="hero-badge reveal">
-        <span class="dot">●</span> windows 11 + linux &nbsp;·&nbsp; v0.1.4 preview &nbsp;·&nbsp; runs locally &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; built on <a href="/aar/">aar</a>
+        <span class="dot">●</span> windows 11 + linux &nbsp;·&nbsp; v0.1.6 preview &nbsp;·&nbsp; runs locally &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; built on <a href="/aar/">aar</a>
       </div>
       <h1 class="reveal">a little eagle on your desktop<br/>that <em>actually gets things done.</em></h1>
       <p class="hero-sub reveal">
         aar desktop puts an <a href="/aar/">ai agent</a> into a friendly mascot in the corner of your screen.
-        just talk to it naturally &mdash; it opens programs, clicks and types for you, reads your documents,
+        just talk to it naturally &mdash; it opens programs, clicks and types for you (once you switch that on), reads your documents,
         finds photos by what's on them, and <strong>asks before it changes anything</strong>.
-        made for people who'd never open a terminal. the ai can run locally on your pc, but cloud providers like openai, anthropic and gemini are supported too.
+        made for people who'd never open a terminal. the ai can run locally on your pc, but cloud providers like openai, anthropic and gemini are supported too &mdash; or let claude code, codex or gemini cli answer instead.
       </p>
       <div class="preview-note reveal"><b>⚠ early preview.</b> this is an early version and it will have bugs. an agent that clicks, types and writes files can make mistakes that are hard to undo &mdash; try it first in a <strong>virtual machine or the Windows Sandbox</strong>.</div>
       <div class="install-box reveal">
@@ -121,35 +121,35 @@
         <div class="ipanel on" id="tab-setup">
           <div class="icomment"># per user, no admin rights — brings aar + python with it</div>
           <div class="iline" onclick="copyCmd(this)" title="click to copy">
-            <span class="ps">&gt;</span><span class="ic">Aar_0.1.4_x64-setup.exe</span><button class="copy-btn">copy</button>
+            <span class="ps">&gt;</span><span class="ic">Aar_0.1.6_x64-setup.exe</span><button class="copy-btn">copy</button>
           </div>
         </div>
         <div class="ipanel" id="tab-appimage">
           <div class="icomment"># linux preview, brings aar + python with it — remote-controlling other programs (clicking, typing) is windows-only for now</div>
           <div class="icomment"># one file for any distribution (won't start? install the libfuse2 package)</div>
           <div class="iline" onclick="copyCmd(this)" title="click to copy">
-            <span class="ps">$</span><span class="ic">curl -LO https://github.com/fischerf/aar-desktop/releases/download/v0.1.4/Aar_0.1.4_amd64.AppImage &amp;&amp; chmod +x Aar_0.1.4_amd64.AppImage &amp;&amp; ./Aar_0.1.4_amd64.AppImage</span><button class="copy-btn">copy</button>
+            <span class="ps">$</span><span class="ic">curl -LO https://github.com/fischerf/aar-desktop/releases/download/v0.1.6/Aar_0.1.6_amd64.AppImage &amp;&amp; chmod +x Aar_0.1.6_amd64.AppImage &amp;&amp; ./Aar_0.1.6_amd64.AppImage</span><button class="copy-btn">copy</button>
           </div>
         </div>
         <div class="ipanel" id="tab-rpm">
           <div class="icomment"># linux preview, brings aar + python with it — remote-controlling other programs (clicking, typing) is windows-only for now</div>
           <div class="icomment"># fedora — opensuse: zypper instead of dnf</div>
           <div class="iline" onclick="copyCmd(this)" title="click to copy">
-            <span class="ps">$</span><span class="ic">sudo dnf install https://github.com/fischerf/aar-desktop/releases/download/v0.1.4/Aar-0.1.4-1.x86_64.rpm</span><button class="copy-btn">copy</button>
+            <span class="ps">$</span><span class="ic">sudo dnf install https://github.com/fischerf/aar-desktop/releases/download/v0.1.6/Aar-0.1.6-1.x86_64.rpm</span><button class="copy-btn">copy</button>
           </div>
         </div>
         <div class="ipanel" id="tab-targz">
           <div class="icomment"># linux preview, brings aar + python with it — remote-controlling other programs (clicking, typing) is windows-only for now</div>
           <div class="icomment"># unpack to ~ and add to the application menu</div>
           <div class="iline" onclick="copyCmd(this)" title="click to copy">
-            <span class="ps">$</span><span class="ic">curl -L https://github.com/fischerf/aar-desktop/releases/download/v0.1.4/Aar_0.1.4_x86_64.tar.gz | tar -xz -C ~ &amp;&amp; ~/Aar_0.1.4_x86_64/install.sh</span><button class="copy-btn">copy</button>
+            <span class="ps">$</span><span class="ic">curl -L https://github.com/fischerf/aar-desktop/releases/download/v0.1.6/Aar_0.1.6_x86_64.tar.gz | tar -xz -C ~ &amp;&amp; ~/Aar_0.1.6_x86_64/install.sh</span><button class="copy-btn">copy</button>
           </div>
         </div>
       </div>
       <div class="btn-row hero-dl reveal">
-        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.4/Aar_0.1.4_x64-setup.exe" class="btn btn-primary">download v0.1.4</a>
-        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.4" class="btn btn-ghost" target="_blank" rel="noopener">release notes</a>
-        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.4" class="btn btn-ghost" target="_blank" rel="noopener">linux (preview)</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.6/Aar_0.1.6_x64-setup.exe" class="btn btn-primary">download v0.1.6</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.6" class="btn btn-ghost" target="_blank" rel="noopener">release notes</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.6" class="btn btn-ghost" target="_blank" rel="noopener">linux (preview)</a>
       </div>
     </div>
     <div class="hero-mascot reveal" aria-hidden="true">
@@ -190,15 +190,15 @@
       the power of aar &mdash; tools, mcp, extensions, any model &mdash; behind a chat bubble with no settings to fear.
     </p>
     <div class="diff-grid reveal">
-      <div class="diff-card"><div class="ico">🖱️</div><h3>operates your programs</h3><p>reads windows, starts apps, clicks and types via ui automation. edge, paint, explorer, office &mdash; whatever is on the pc.</p></div>
+      <div class="diff-card"><div class="ico">🖱️</div><h3>operates your programs</h3><p>reads windows, starts apps, clicks and types via ui automation &mdash; only after you switch it on with 🖱, per conversation. your own browser needs a second yes.</p></div>
       <div class="diff-card"><div class="ico">✋</div><h3>asks first</h3><p>permission cards before every change: allow, deny, always allow. or switch to read-only for the conversation.</p></div>
       <div class="diff-card"><div class="ico">🏠</div><h3>private by design</h3><p>runs on your pc with ollama &mdash; no cloud, no account, no telemetry. the setup wizard checks ram + gpu and downloads a model that fits.</p></div>
       <div class="diff-card"><div class="ico">🖼️</div><h3>finds your photos</h3><p>"all photos with tables" &mdash; a vision model describes each photo once into a local index. thumbnails right in the chat.</p></div>
       <div class="diff-card"><div class="ico">👁️</div><h3>looks at pictures</h3><p>drop, paste or 📎 an image and ask about it. scaled down in the app, sent to any vision model.</p></div>
       <div class="diff-card"><div class="ico">🧩</div><h3>extensions, honestly</h3><p>install aar extensions from the registry. every one says what it changes &mdash; from curated notes and from what it really hooks into.</p></div>
-      <div class="diff-card"><div class="ico">🔌</div><h3>tool servers (mcp)</h3><p>one-click catalog: read web pages, read pdf/word/excel, playwright, chrome devtools, memory &mdash; or your own command / url.</p></div>
+      <div class="diff-card"><div class="ico">🔌</div><h3>tool servers (mcp)</h3><p>one-click catalog: read web pages, read pdf/word/excel, playwright, chrome devtools, memory &mdash; or your own command / url. the setup wizard offers four useful ones right away.</p></div>
       <div class="diff-card"><div class="ico">📄</div><h3>new files at hand</h3><p>a file aar created shows up under the answer with <em>open</em> and <em>show in folder</em>.</p></div>
-      <div class="diff-card"><div class="ico">🌍</div><h3>three languages</h3><p>deutsch, english, 简体中文 &mdash; follows windows, including tray menu and messages.</p></div>
+      <div class="diff-card"><div class="ico">🤖</div><h3>other ai agents</h3><p>experimental: let claude code, codex, gemini cli, copilot, goose &hellip; answer instead &mdash; any agent that speaks acp, with the same desktop tools and photo search.</p></div>
       <div class="diff-card"><div class="ico">🦅</div><h3>a mascot with moods</h3><p>ten moods: listening, thinking, working, asking, happy&hellip; you see what aar is up to at a glance.</p></div>
       <div class="diff-card"><div class="ico">⌨️</div><h3>always there</h3><p>tray icon, global hotkey <code>ctrl+alt+a</code>, starts with windows, remembers where you put it.</p></div>
       <div class="diff-card"><div class="ico">🔍</div><h3>no black box</h3><p>tool details one click away, conversation history and log under troubleshooting, version info to copy.</p></div>
@@ -219,8 +219,8 @@
         <div class="tour-text">
           <h3><span class="n">01</span>it works the programs you have</h3>
           <span class="quote">"open paint and paint a sunset over the sea"</span>
-          <p>the bundled windows desktop server lets aar see windows and controls like a screen reader does &mdash; then click, type and drag.</p>
-          <ul><li>window and button names instead of handles</li><li>screenshots when it needs to look</li><li>switch off with one checkbox</li></ul>
+          <p>the bundled windows desktop server lets aar see windows and controls like a screen reader does &mdash; then click, type and drag. it is off in every new conversation until you press 🖱 or answer <em>switch on and continue</em>.</p>
+          <ul><li>window and button names instead of handles</li><li>screenshots when it needs to look</li><li>your browser with your sign-ins stays blocked unless you allow it</li><li>the aar window itself is always off limits</li></ul>
         </div>
       </div>
 
@@ -275,7 +275,7 @@
         <div class="screen"><img src="img/en/setup.webp" alt="Setup wizard recommends a model" loading="lazy" width="1600" height="1200"/></div>
         <div class="tour-text">
           <h3><span class="n">07</span>set up in one click</h3>
-          <p>on a fresh pc the wizard opens by itself: checks ram and the real gpu memory, recommends a model, installs ollama silently and downloads it with progress.</p>
+          <p>on a fresh pc the wizard opens by itself: checks ram and the real gpu memory, recommends a model, installs ollama silently and downloads it with progress. four tools come ticked: look things up on the web (in a browser window of its own, without your sign-ins), memory, time and reading documents.</p>
         </div>
       </div>
 
@@ -297,7 +297,7 @@
     <h2 class="sec-title reveal">a thin shell around aar.</h2>
     <p class="sec-desc reveal">
       tauri 2 (rust + webview2), a typescript ui without framework, and aar speaking the agent client protocol over stdio.
-      the installer brings its own python with aar &mdash; nothing to set up.
+      the installer brings its own python with aar &mdash; nothing to set up. instead of aar, another acp agent (claude code, codex, gemini cli&hellip;) can answer behind the same eagle.
     </p>
 <pre class="arch reveal"><span class="a">aar-desktop.exe</span>  <span class="c">(tauri)</span>                              <span class="a">aar</span>  <span class="c">(bundled python 3.13)</span>
  ├─ ui  <span class="c">(webview2, ts)</span>    ── invoke/events ──┐    python -m agent.transports.cli acp
@@ -315,7 +315,7 @@
     <div class="step reveal">
       <div class="step-num"><span>01</span> run the installer</div>
       <div class="term">
-        <div class="ln"><span class="ps">&gt;</span><span class="tc">Aar_0.1.4_x64-setup.exe</span></div>
+        <div class="ln"><span class="ps">&gt;</span><span class="tc">Aar_0.1.6_x64-setup.exe</span></div>
         <div class="ok">✓ installed to %LOCALAPPDATA%\Aar &mdash; no admin rights</div>
       </div>
       <div class="step-note">per user. brings aar, python and the windows desktop server. <code>/S</code> installs silently. for now: try it in a vm or the windows sandbox first.</div>
@@ -358,13 +358,15 @@
     <div class="sec-label reveal">faq</div>
     <h2 class="sec-title reveal">good questions.</h2>
     <details class="reveal"><summary>does my data leave the pc?</summary>
-      <p>not with the default setup: the model runs in ollama on your machine, conversations and the photo index are stored locally. that makes gdpr-compliant use easy. aar desktop collects no usage data and does not check for updates; it only goes online by itself to download ollama and the model during setup and to load the extension list. if you point aar at a cloud provider, that provider sees what you send. made in the eu, open source &mdash; you can read every line.</p></details>
+      <p>not with the default setup: the model runs in ollama on your machine, conversations and the photo index are stored locally. that makes gdpr-compliant use easy. aar desktop collects no usage data and does not check for updates; it only goes online by itself to download ollama and the model during setup and to load the extension list. if you point aar at a cloud provider, that provider sees what you send &mdash; and other agents such as claude code or codex send what they read to their own provider. made in the eu, open source &mdash; you can read every line.</p></details>
     <details class="reveal"><summary>can it break something?</summary>
-      <p>every change &mdash; writing files, running commands, clicking in programs &mdash; needs your ok first, unless you choose "work without asking". "read only" blocks changes completely. still, this is an early preview with bugs &mdash; try it in a vm or the windows sandbox first.</p></details>
+      <p>operating programs is off in every new conversation until you switch it on; even then your own browser stays blocked unless you allow it too, and aar can never click in its own window. every change &mdash; writing files, running commands, clicking in programs &mdash; needs your ok first, unless you choose "work without asking". "read only" blocks changes completely. still, this is an early preview with bugs &mdash; try it in a vm or the windows sandbox first.</p></details>
     <details class="reveal"><summary>who is responsible if something goes wrong?</summary>
       <p>you are. aar desktop is free open-source software, provided "as is" without any warranty under the <a href="https://github.com/fischerf/aar-desktop/blob/main/LICENSE" target="_blank" rel="noopener">apache license 2.0</a>, and you use it at your own risk. check every permission request, keep backups and keep productive data away from it.</p></details>
     <details class="reveal"><summary>i already use aar in the terminal / vs code.</summary>
-      <p>great &mdash; set settings → advanced → agent program to your <code>aar</code>. extensions and tool servers are then installed for that python, sessions and config are shared.</p></details>
+      <p>great &mdash; set settings → advanced → agent program to your <code>aar</code>. extensions and tool servers are then installed for that python, sessions and config are shared. operating programs needs an aar with the per-conversation switch (the bundled one has it); with an older aar the desktop tools are not offered.</p></details>
+    <details class="reveal"><summary>can i use claude code, codex or gemini cli instead?</summary>
+      <p>yes, as an experiment. installed agents show up in the setup wizard (<em>other agent</em>) and under settings → general; adapters are set up automatically. supported: claude code, openai codex, gemini cli, github copilot, pi, hermes agent, goose, opencode, qwen code, cursor agent, kimi, mistral vibe &mdash; or any program that speaks acp. they get the desktop tools, tool servers and photo search; sign-in, model and costs you manage in the agent itself.</p></details>
     <details class="reveal"><summary>does it recognise people on photos?</summary>
       <p>no. the photo search describes what is on a photo (objects, number of people, place, text) but does no face recognition.</p></details>
     <details class="reveal"><summary>which systems?</summary>
@@ -380,7 +382,7 @@
       <p>aar desktop is built on aar &mdash; open source, apache 2.0.</p>
       <p class="cta-warn">early preview &mdash; try it in a virtual machine or the windows sandbox first.</p>
       <div class="btn-row">
-        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.4/Aar_0.1.4_x64-setup.exe" class="btn btn-primary">download</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.6/Aar_0.1.6_x64-setup.exe" class="btn btn-primary">download</a>
         <a href="/aar/" class="btn btn-ghost">about aar</a>
         <a href="https://discord.gg/xYJNHJV7Bh" class="btn btn-ghost" target="_blank" rel="noopener">Discord</a>
       </div>

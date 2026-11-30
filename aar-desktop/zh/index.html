@@ -89,11 +89,11 @@
   <div class="wrap hero-grid">
     <div>
       <div class="hero-badge reveal">
-        <span class="dot">●</span> windows 11 + linux &nbsp;·&nbsp; v0.1.4 预览版 &nbsp;·&nbsp; 本地运行 &nbsp;·&nbsp; 欧盟开发 &nbsp;·&nbsp; 基于 <a href="/aar/">aar</a>
+        <span class="dot">●</span> windows 11 + linux &nbsp;·&nbsp; v0.1.6 预览版 &nbsp;·&nbsp; 本地运行 &nbsp;·&nbsp; 欧盟开发 &nbsp;·&nbsp; 基于 <a href="/aar/">aar</a>
       </div>
       <h1 class="reveal">桌面上的一只小鹰，<br/><em>真的能帮你把事情办好。</em></h1>
       <p class="hero-sub reveal">
-        Aar Desktop 把一个 <a href="/aar/">AI 智能体</a>变成屏幕角落里一个友好的吉祥物。像平常聊天一样跟它说话就行——它会打开程序、替你点击和输入、阅读你的文档、按内容查找照片，并且<strong>在做任何更改之前先征求你的同意</strong>。专为从不打开终端的人设计。AI 可以在你自己的电脑上本地运行，也支持 OpenAI、Anthropic、Gemini 等云服务商。
+        Aar Desktop 把一个 <a href="/aar/">AI 智能体</a>变成屏幕角落里一个友好的吉祥物。像平常聊天一样跟它说话就行——它会打开程序、替你点击和输入（需要你先开启）、阅读你的文档、按内容查找照片，并且<strong>在做任何更改之前先征求你的同意</strong>。专为从不打开终端的人设计。AI 可以在你自己的电脑上本地运行，也支持 OpenAI、Anthropic、Gemini 等云服务商——还可以改由 Claude Code、Codex 或 Gemini CLI 来回答。
       </p>
       <div class="preview-note reveal"><b>⚠ 早期预览版。</b>这是一个早期版本，其中难免存在错误。会点击、输入并写入文件的智能体可能犯下难以撤销的错误——建议先在<strong>虚拟机或 Windows 沙盒</strong>中试用。</div>
       <div class="install-box reveal">
@@ -106,35 +106,35 @@
         <div class="ipanel on" id="tab-setup">
           <div class="icomment"># 按用户安装，无需管理员权限 —— 自带 aar 和 Python</div>
           <div class="iline" onclick="copyCmd(this)" title="点击复制">
-            <span class="ps">&gt;</span><span class="ic">Aar_0.1.4_x64-setup.exe</span><button class="copy-btn">复制</button>
+            <span class="ps">&gt;</span><span class="ic">Aar_0.1.6_x64-setup.exe</span><button class="copy-btn">复制</button>
           </div>
         </div>
         <div class="ipanel" id="tab-appimage">
           <div class="icomment"># Linux 预览版，自带 aar 和 Python —— 远程操作其他程序（点击、输入）目前仅限 Windows</div>
           <div class="icomment"># 单个文件，适用于所有发行版（无法启动？请安装 libfuse2 软件包）</div>
           <div class="iline" onclick="copyCmd(this)" title="点击复制">
-            <span class="ps">$</span><span class="ic">curl -LO https://github.com/fischerf/aar-desktop/releases/download/v0.1.4/Aar_0.1.4_amd64.AppImage &amp;&amp; chmod +x Aar_0.1.4_amd64.AppImage &amp;&amp; ./Aar_0.1.4_amd64.AppImage</span><button class="copy-btn">复制</button>
+            <span class="ps">$</span><span class="ic">curl -LO https://github.com/fischerf/aar-desktop/releases/download/v0.1.6/Aar_0.1.6_amd64.AppImage &amp;&amp; chmod +x Aar_0.1.6_amd64.AppImage &amp;&amp; ./Aar_0.1.6_amd64.AppImage</span><button class="copy-btn">复制</button>
           </div>
         </div>
         <div class="ipanel" id="tab-rpm">
           <div class="icomment"># Linux 预览版，自带 aar 和 Python —— 远程操作其他程序（点击、输入）目前仅限 Windows</div>
           <div class="icomment"># Fedora —— openSUSE：用 zypper 代替 dnf</div>
           <div class="iline" onclick="copyCmd(this)" title="点击复制">
-            <span class="ps">$</span><span class="ic">sudo dnf install https://github.com/fischerf/aar-desktop/releases/download/v0.1.4/Aar-0.1.4-1.x86_64.rpm</span><button class="copy-btn">复制</button>
+            <span class="ps">$</span><span class="ic">sudo dnf install https://github.com/fischerf/aar-desktop/releases/download/v0.1.6/Aar-0.1.6-1.x86_64.rpm</span><button class="copy-btn">复制</button>
           </div>
         </div>
         <div class="ipanel" id="tab-targz">
           <div class="icomment"># Linux 预览版，自带 aar 和 Python —— 远程操作其他程序（点击、输入）目前仅限 Windows</div>
           <div class="icomment"># 解压到 ~ 并添加到应用程序菜单</div>
           <div class="iline" onclick="copyCmd(this)" title="点击复制">
-            <span class="ps">$</span><span class="ic">curl -L https://github.com/fischerf/aar-desktop/releases/download/v0.1.4/Aar_0.1.4_x86_64.tar.gz | tar -xz -C ~ &amp;&amp; ~/Aar_0.1.4_x86_64/install.sh</span><button class="copy-btn">复制</button>
+            <span class="ps">$</span><span class="ic">curl -L https://github.com/fischerf/aar-desktop/releases/download/v0.1.6/Aar_0.1.6_x86_64.tar.gz | tar -xz -C ~ &amp;&amp; ~/Aar_0.1.6_x86_64/install.sh</span><button class="copy-btn">复制</button>
           </div>
         </div>
       </div>
       <div class="btn-row hero-dl reveal">
-        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.4/Aar_0.1.4_x64-setup.exe" class="btn btn-primary">下载 v0.1.4</a>
-        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.4" class="btn btn-ghost" target="_blank" rel="noopener">发布说明</a>
-        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.4" class="btn btn-ghost" target="_blank" rel="noopener">linux（预览）</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.6/Aar_0.1.6_x64-setup.exe" class="btn btn-primary">下载 v0.1.6</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.6" class="btn btn-ghost" target="_blank" rel="noopener">发布说明</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.6" class="btn btn-ghost" target="_blank" rel="noopener">linux（预览）</a>
       </div>
     </div>
     <div class="hero-mascot reveal" aria-hidden="true">
@@ -174,15 +174,15 @@
         aar 的全部能力——工具、MCP、扩展、任意模型——都藏在一个聊天气泡后面，没有让人望而生畏的设置。
       </p>
     <div class="diff-grid reveal">
-      <div class="diff-card"><div class="ico">🖱️</div><h3>操作你的程序</h3><p>读取窗口、启动应用，通过 UI 自动化点击和输入。Edge、画图、资源管理器、Office——电脑上有什么就能用什么。</p></div>
+      <div class="diff-card"><div class="ico">🖱️</div><h3>操作你的程序</h3><p>读取窗口、启动应用，通过 UI 自动化点击和输入——只有在你用 🖱 开启后才行，每次对话单独开启。你自己的浏览器还需要再同意一次。</p></div>
       <div class="diff-card"><div class="ico">✋</div><h3>先问再做</h3><p>每次更改前都会弹出许可卡片：允许、拒绝、始终允许。也可以把当前对话设为只读。</p></div>
       <div class="diff-card"><div class="ico">🏠</div><h3>隐私优先</h3><p>通过 Ollama 在你的电脑上运行——无需云端、无需账号、没有遥测。设置向导检查内存和显卡，并下载合适的模型。</p></div>
       <div class="diff-card"><div class="ico">🖼️</div><h3>帮你找照片</h3><p>“所有有桌子的照片”——视觉模型为每张照片生成一次描述，存入本地索引。缩略图直接显示在聊天中。</p></div>
       <div class="diff-card"><div class="ico">👁️</div><h3>看得懂图片</h3><p>拖入、粘贴或用 📎 附上一张图片，然后提问。应用会先把图片缩小，再发送给任意视觉模型。</p></div>
       <div class="diff-card"><div class="ico">🧩</div><h3>扩展，坦诚透明</h3><p>从注册表安装 aar 扩展。每个扩展都会说明它改变了什么——既有人工整理的说明，也有它实际挂接的内容。</p></div>
-      <div class="diff-card"><div class="ico">🔌</div><h3>工具服务器（MCP）</h3><p>一键目录：读取网页，读取 PDF/Word/Excel，Playwright，Chrome DevTools，记忆——或者你自己的命令 / URL。</p></div>
+      <div class="diff-card"><div class="ico">🔌</div><h3>工具服务器（MCP）</h3><p>一键目录：读取网页，读取 PDF/Word/Excel，Playwright，Chrome DevTools，记忆——或者你自己的命令 / URL。设置向导一开始就提供四个实用工具。</p></div>
       <div class="diff-card"><div class="ico">📄</div><h3>新文件触手可及</h3><p>aar 创建的文件会显示在回答下方，并带有<em>打开</em>和<em>在文件夹中显示</em>。</p></div>
-      <div class="diff-card"><div class="ico">🌍</div><h3>三种语言</h3><p>Deutsch、English、简体中文——跟随 Windows 设置，托盘菜单和提示信息也一样。</p></div>
+      <div class="diff-card"><div class="ico">🤖</div><h3>其他 AI 智能体</h3><p>实验功能：改由 Claude Code、Codex、Gemini CLI、Copilot、goose……来回答——任何支持 ACP 的智能体都可以，同样能用桌面工具和照片搜索。</p></div>
       <div class="diff-card"><div class="ico">🦅</div><h3>有表情的吉祥物</h3><p>十种状态：倾听、思考、工作、提问、开心……一眼就能看出 aar 正在做什么。</p></div>
       <div class="diff-card"><div class="ico">⌨️</div><h3>随时待命</h3><p>托盘图标、全局快捷键 <code>Ctrl+Alt+A</code>、随 Windows 启动，还会记住你把它放在了哪里。</p></div>
       <div class="diff-card"><div class="ico">🔍</div><h3>不是黑箱</h3><p>工具详情一键可见，对话记录和日志在“故障排查”中，版本信息可一键复制。</p></div>
@@ -205,8 +205,8 @@
         <div class="tour-text">
           <h3><span class="n">01</span>操作你已有的程序</h3>
           <span class="quote">“打开画图，画一幅海上日落”</span>
-          <p>自带的 Windows 桌面服务器让 aar 像屏幕阅读器一样看到窗口和控件——然后点击、输入和拖动。</p>
-          <ul><li>使用窗口和按钮的名称，而不是句柄</li><li>需要时截图查看</li><li>勾选一下即可关闭</li></ul>
+          <p>自带的 Windows 桌面服务器让 aar 像屏幕阅读器一样看到窗口和控件——然后点击、输入和拖动。每次新对话中这项功能都是关闭的，直到你按下 🖱 或选择<em>开启并继续</em>。</p>
+          <ul><li>使用窗口和按钮的名称，而不是句柄</li><li>需要时截图查看</li><li>带有你登录信息的浏览器保持禁止，除非你允许</li><li>Aar 自己的窗口始终禁止操作</li></ul>
         </div>
       </div>
 
@@ -261,7 +261,7 @@
         <div class="screen"><img src="../img/zh/setup.webp" alt="设置向导推荐模型" loading="lazy" width="1600" height="1200"/></div>
         <div class="tour-text">
           <h3><span class="n">07</span>一键完成设置</h3>
-          <p>在新电脑上，向导会自动打开：检查内存和真实显存，推荐模型，静默安装 Ollama，并在下载模型时显示进度。</p>
+          <p>在新电脑上，向导会自动打开：检查内存和真实显存，推荐模型，静默安装 Ollama，并在下载模型时显示进度。四个工具已默认勾选：上网查资料（在独立的浏览器窗口中，不使用你的登录信息）、记忆、时间以及读取文档。</p>
         </div>
       </div>
 
@@ -282,7 +282,7 @@
     <div class="sec-label reveal">工作原理</div>
     <h2 class="sec-title reveal">aar 外面薄薄的一层壳。</h2>
     <p class="sec-desc reveal">
-        Tauri 2（Rust + WebView2）、不依赖框架的 TypeScript 界面，以及通过 stdio 使用 Agent Client Protocol 通信的 aar。安装程序自带装好 aar 的 Python——无需任何配置。
+        Tauri 2（Rust + WebView2）、不依赖框架的 TypeScript 界面，以及通过 stdio 使用 Agent Client Protocol 通信的 aar。安装程序自带装好 aar 的 Python——无需任何配置。也可以不用 aar，而由其他 ACP 智能体（Claude Code、Codex、Gemini CLI……）在同一只小鹰背后回答。
       </p>
 <pre class="arch reveal"><span class="a">aar-desktop.exe</span>  <span class="c">(tauri)</span>                              <span class="a">aar</span>  <span class="c">(bundled python 3.13)</span>
  ├─ ui  <span class="c">(webview2, ts)</span>    ── invoke/events ──┐    python -m agent.transports.cli acp
@@ -300,7 +300,7 @@
     <div class="step reveal">
       <div class="step-num"><span>01</span> 运行安装程序</div>
       <div class="term">
-        <div class="ln"><span class="ps">&gt;</span><span class="tc">Aar_0.1.4_x64-setup.exe</span></div>
+        <div class="ln"><span class="ps">&gt;</span><span class="tc">Aar_0.1.6_x64-setup.exe</span></div>
         <div class="ok">✓ 已安装到 %LOCALAPPDATA%\Aar —— 无需管理员权限</div>
       </div>
       <div class="step-note">按用户安装。自带 aar、Python 和 Windows 桌面服务器。<code>/S</code> 表示静默安装。建议先在虚拟机或 Windows 沙盒中试用。</div>
@@ -343,13 +343,15 @@
     <div class="sec-label reveal">常见问题</div>
     <h2 class="sec-title reveal">好问题。</h2>
     <details class="reveal"><summary>我的数据会离开电脑吗？</summary>
-      <p>默认设置下不会：模型在你电脑上的 Ollama 中运行，对话和照片索引都保存在本地，便于符合 GDPR（欧盟《通用数据保护条例》）的使用。Aar Desktop 不收集使用数据，也不检查更新；它只会在设置时自行联网下载 Ollama 和模型，以及加载扩展列表。如果你让 aar 使用云服务商，该服务商会看到你发送的内容。在欧盟开发，开源——每一行代码都可以查看。</p></details>
+      <p>默认设置下不会：模型在你电脑上的 Ollama 中运行，对话和照片索引都保存在本地，便于符合 GDPR（欧盟《通用数据保护条例》）的使用。Aar Desktop 不收集使用数据，也不检查更新；它只会在设置时自行联网下载 Ollama 和模型，以及加载扩展列表。如果你让 aar 使用云服务商，该服务商会看到你发送的内容；Claude Code、Codex 等其他智能体也会把它们读到的内容发送给各自的提供商。在欧盟开发，开源——每一行代码都可以查看。</p></details>
     <details class="reveal"><summary>它会把东西弄坏吗？</summary>
-      <p>每一次更改——写文件、运行命令、在程序中点击——都需要你先同意，除非你选择“无需询问直接工作”。“只读”会完全阻止更改。不过这是早期预览版，难免有错误——建议先在虚拟机或 Windows 沙盒中试用。</p></details>
+      <p>每次新对话中，操作程序都是关闭的，直到你开启它；即使开启了，你自己的浏览器也保持禁止，除非你另外允许，而且 Aar 永远无法点击它自己的窗口。每一次更改——写文件、运行命令、在程序中点击——都需要你先同意，除非你选择“无需询问直接工作”。“只读”会完全阻止更改。不过这是早期预览版，难免有错误——建议先在虚拟机或 Windows 沙盒中试用。</p></details>
     <details class="reveal"><summary>出了问题由谁负责？</summary>
       <p>使用风险由你自行承担。Aar Desktop 是免费的开源软件，依据 <a href="https://github.com/fischerf/aar-desktop/blob/main/LICENSE" target="_blank" rel="noopener">Apache 2.0 许可证</a>“按原样”提供，不附带任何担保。请仔细检查每一个权限请求，做好备份，不要让它接触生产数据。</p></details>
     <details class="reveal"><summary>我已经在终端 / VS Code 里用 aar 了。</summary>
-      <p>很好——在 设置 → 高级 → 代理程序 中填入你的 <code>aar</code>。之后扩展和工具服务器会安装到那个 Python 中，会话和配置也是共享的。</p></details>
+      <p>很好——在 设置 → 高级 → 代理程序 中填入你的 <code>aar</code>。之后扩展和工具服务器会安装到那个 Python 中，会话和配置也是共享的。操作程序需要支持按对话开关的 aar 版本（自带的版本已支持）；如果 aar 版本较旧，就不会提供桌面工具。</p></details>
+    <details class="reveal"><summary>可以改用 Claude Code、Codex 或 Gemini CLI 吗？</summary>
+      <p>可以，目前是实验功能。已安装的智能体会出现在设置向导（<em>其他代理</em>）和 设置 → 常规 中；适配器会自动安装。支持：Claude Code、OpenAI Codex、Gemini CLI、GitHub Copilot、pi、Hermes Agent、goose、OpenCode、Qwen Code、Cursor Agent、Kimi、Mistral Vibe——或任何支持 ACP 的程序。它们同样能使用桌面工具、工具服务器和照片搜索；登录、模型和费用在智能体本身中管理。</p></details>
     <details class="reveal"><summary>它能识别照片上的人吗？</summary>
       <p>不能。照片搜索会描述照片上有什么（物体、人数、地点、文字），但不做人脸识别。</p></details>
     <details class="reveal"><summary>支持哪些系统？</summary>
@@ -365,7 +367,7 @@
       <p>Aar Desktop 基于 aar 构建——开源，Apache 2.0 许可。</p>
       <p class="cta-warn">早期预览版——建议先在虚拟机或 Windows 沙盒中试用。</p>
       <div class="btn-row">
-        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.4/Aar_0.1.4_x64-setup.exe" class="btn btn-primary">下载</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.6/Aar_0.1.6_x64-setup.exe" class="btn btn-primary">下载</a>
         <a href="/aar/" class="btn btn-ghost">了解 aar</a>
         <a href="https://discord.gg/xYJNHJV7Bh" class="btn btn-ghost" target="_blank" rel="noopener">Discord</a>
       </div>
