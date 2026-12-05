@@ -317,7 +317,7 @@
 ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝</pre>
 
     <div class="hero-badge reveal">
-      <span class="dot">●</span> adaptive action &amp; reasoning &nbsp;·&nbsp; v0.4.0 &nbsp;·&nbsp; apache 2.0 &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; no telemetry
+      <span class="dot">●</span> adaptive action &amp; reasoning &nbsp;·&nbsp; v0.5.0 &nbsp;·&nbsp; apache 2.0 &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; no telemetry
     </div>
 
     <h1 class="reveal">built a lightweight AI agent.</h1>
@@ -450,6 +450,14 @@
       <div class="diff-card">
         <h3>ide integration</h3>
         <p>zed and vscode via the agent client protocol. direct stdio — no cloud relay, no port needed.</p>
+      </div>
+      <div class="diff-card">
+        <h3>sub-agents</h3>
+        <p><code>spawn_agent</code> hands a focused task to a child agent that inherits the parent's safety rules. cap them with <code>subagents.max_concurrent</code>.</p>
+      </div>
+      <div class="diff-card">
+        <h3>windows desktop</h3>
+        <p>a bundled mcp server operates ordinary windows programs through ui automation — and paints in paint. <code>tools/windows_mcp</code></p>
       </div>
     </div>
   </div>
@@ -677,7 +685,22 @@
     </p>
 
     <div class="cl-item reveal">
-      <div class="cl-ver">v0.4.0 <span class="cl-tag">latest</span></div>
+      <div class="cl-ver">v0.5.0 <span class="cl-tag">latest</span></div>
+      <div class="cl-date">2026-12-05</div>
+      <ul class="cl-list">
+        <li><strong>Windows desktop MCP server</strong> &mdash; operates ordinary Windows programs through UI Automation: windows, controls, clicks, typing, web pages, screenshots; a gate file lets the host switch it off and keep it out of the user's browser</li>
+        <li><strong>Paint in one step</strong> &mdash; <code>paint_draw</code> draws a whole picture from shapes with Paint's own tools; <code>color_map</code> describes a picture as text for models without vision</li>
+        <li><strong>Sub-agents</strong> &mdash; <code>spawn_agent</code> hands a task to a child agent with the parent's safety settings; <code>subagents.max_concurrent</code> caps how many run at once</li>
+        <li><strong><code>powershell</code> tool</strong> &mdash; native commands on Windows without WSL, with its own deny-list and Low-integrity sandboxing</li>
+        <li><strong>Context compaction for ACP editors</strong> &mdash; <code>/compact</code> in Zed, <code>chat</code> and both TUIs; <code>/effort</code> switches the model's reasoning effort</li>
+        <li><strong>Images</strong> &mdash; pictures from MCP tools and from ACP prompts reach vision models</li>
+        <li><strong>Security fixes</strong> &mdash; symlink-aware path checks, every path argument checked, API keys kept out of the shell, token for <code>aar serve</code> and <code>acp --http</code>, trust prompt for project extensions</li>
+        <li>MCP server instructions in the system prompt &middot; today's date in the prompt &middot; <code>disabled_extensions</code> &middot; Ollama <code>context_window</code> as <code>num_ctx</code> &middot; Claude 5 sample profiles &middot; many provider and loop fixes</li>
+      </ul>
+    </div>
+
+    <div class="cl-item old reveal">
+      <div class="cl-ver">v0.4.0</div>
       <div class="cl-date">2026-06-10</div>
       <ul class="cl-list">
         <li><strong>Skills</strong> &mdash; lazy-loaded instruction modules from <code>~/.aar/skills/</code> and <code>.agent/skills/</code> (markdown + YAML frontmatter)</li>
