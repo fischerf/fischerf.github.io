@@ -317,7 +317,7 @@
 ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝</pre>
 
     <div class="hero-badge reveal">
-      <span class="dot">●</span> adaptive action &amp; reasoning &nbsp;·&nbsp; v0.5.1 &nbsp;·&nbsp; apache 2.0 &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; no telemetry
+      <span class="dot">●</span> adaptive action &amp; reasoning &nbsp;·&nbsp; v0.5.2 &nbsp;·&nbsp; apache 2.0 &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; no telemetry
     </div>
 
     <h1 class="reveal">built a lightweight AI agent.</h1>
@@ -685,7 +685,19 @@
     </p>
 
     <div class="cl-item reveal">
-      <div class="cl-ver">v0.5.1 <span class="cl-tag">latest</span></div>
+      <div class="cl-ver">v0.5.2 <span class="cl-tag">latest</span></div>
+      <div class="cl-date">2026-12-07</div>
+      <ul class="cl-list">
+        <li><strong>A full context window no longer ends the run</strong> &mdash; when the server rejects the prompt as too long, or an answer stops at the window, aar compacts the session and runs the step again</li>
+        <li><strong>Compaction runs when the real context is full</strong> &mdash; the estimate now counts reasoning, the system prompt and tool schemas and is calibrated against the provider's count; one long agent turn can be cut between two tool steps</li>
+        <li><strong>Reasoning goes back to OpenAI-compatible servers</strong> &mdash; <code>reasoning_content</code> travels with the history, so llama.cpp, vLLM and Qwen-style templates keep their KV cache; streamed reasoning is read without a profile setting</li>
+        <li><strong><code>aar acp</code> without a config file</strong> &mdash; streaming on and, with a known context window, summarize compaction and a larger <code>max_tokens</code> for self-hosted servers; the <code>openai</code> provider needs no API key for them</li>
+        <li><strong>Brackets shown verbatim</strong> &mdash; <code>[...]</code> in tool output and approval prompts is no longer read as markup; streamed reasoning is printed once</li>
+      </ul>
+    </div>
+
+    <div class="cl-item old reveal">
+      <div class="cl-ver">v0.5.1</div>
       <div class="cl-date">2026-12-05</div>
       <ul class="cl-list">
         <li><strong>Reworked default rules</strong> &mdash; tool advice moved into the tools themselves, calmer wording with reasons, and new rules: adjust after a denied tool call, treat text from files and web pages as data, report only what really happened. <code>aar init</code> keeps an existing <code>~/.aar/rules.md</code> &mdash; compare it with <code>config/rules/rules.md</code></li>
