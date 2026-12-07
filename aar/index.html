@@ -1,14 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>aar — adaptive action &amp; reasoning agent</title>
-  <meta name="description" content="Lightweight open-source AI agent. ~80-line core loop, any provider, sandboxed tools. Python 3.11+. Apache 2.0."/>
-  <meta name="theme-color" content="#0c0c0f"/>
+  <meta name="description" content="Lightweight open-source AI agent for terminal and IDE. ~80-line core loop, any provider, sandboxed tools, documented agent framework. Python 3.11+. Apache 2.0."/>
+  <meta name="theme-color" content="#fbfaf8"/>
+  <script>
+    // light by default; remembers the reader's choice (shared with /aar-desktop/)
+    try { if (localStorage.getItem("aar-desktop-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+  </script>
   <style>
-    /* ─── tokens ─────────────────────────────────────────── */
+    /* ─── tokens (light default, like /aar-desktop/) ─────── */
     :root {
+      --bg:         #fbfaf8;
+      --bg2:        #f4f1ec;
+      --bg3:        #ffffff;
+      --border:     #e8e3da;
+      --border2:    #d6cfc3;
+      --text:       #57534e;
+      --text-dim:   #a19a91;
+      --text-hi:    #1c1917;
+      --green:      #16a34a;
+      --green2:     #15803d;
+      --blue:       #2563eb;
+      --string:     #2f7d4f;
+      --font: ui-monospace,"JetBrains Mono","Fira Code","Cascadia Code",monospace;
+    }
+    [data-theme="dark"] {
       --bg:         #0c0c0f;
       --bg2:        #0f1117;
       --bg3:        #13171f;
@@ -17,10 +36,10 @@
       --text:       #8b949e;
       --text-dim:   #484f58;
       --text-hi:    #cdd9e5;
-      --white:      #e6edf3;
       --green:      #3fb950;
+      --green2:     #4ec862;
       --blue:       #58a6ff;
-      --font: ui-monospace,"JetBrains Mono","Fira Code","Cascadia Code",monospace;
+      --string:     #7aad8c;
     }
 
     /* ─── reset ──────────────────────────────────────────── */
@@ -29,6 +48,7 @@
     body {
       background:var(--bg); color:var(--text);
       font-family:var(--font); font-size:13.5px; line-height:1.72;
+      transition:background .25s, color .25s;
     }
     ::-webkit-scrollbar { width:4px; }
     ::-webkit-scrollbar-track { background:var(--bg); }
@@ -49,7 +69,7 @@
     /* ─── nav ────────────────────────────────────────────── */
     nav {
       position:sticky; top:0; z-index:100;
-      background:rgba(12,12,15,.95); backdrop-filter:blur(8px);
+      background:color-mix(in srgb, var(--bg) 95%, transparent); backdrop-filter:blur(8px);
       border-bottom:1px solid var(--border);
     }
     nav .wrap { display:flex; align-items:center; gap:20px; height:42px; }
@@ -57,13 +77,14 @@
     .nav-links { display:flex; gap:16px; font-size:12px; }
     .nav-links a { color:var(--text-dim); }
     .nav-links a:hover { color:var(--text); text-decoration:none; }
-    .nav-gh {
-      margin-left:auto; display:inline-flex; align-items:center; gap:5px;
+    .nav-gh, .nav-theme {
+      display:inline-flex; align-items:center; gap:5px;
       color:var(--text-dim)!important; font-size:12px;
       border:1px solid var(--border); padding:3px 10px; border-radius:4px;
       transition:border-color .2s, color .2s;
     }
-    .nav-gh:hover { color:var(--text-hi)!important; border-color:var(--border2); text-decoration:none!important; }
+    .nav-gh:hover, .nav-theme:hover { color:var(--text-hi)!important; border-color:var(--border2); text-decoration:none!important; }
+    .nav-theme { margin-left:auto; background:none; cursor:pointer; font-family:var(--font); white-space:nowrap; }
     .nav-discord {
       display:inline-flex; align-items:center; gap:5px;
       color:var(--text-dim)!important; font-size:12px;
@@ -71,6 +92,13 @@
       transition:border-color .2s, color .2s;
     }
     .nav-discord:hover { color:#5865F2!important; border-color:#5865F2; text-decoration:none!important; }
+    .nav-desk {
+      display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
+      color:var(--green)!important; font-size:12px;
+      border:1px solid color-mix(in srgb, var(--green) 45%, var(--border)); padding:3px 10px; border-radius:4px;
+      transition:border-color .2s, color .2s;
+    }
+    .nav-desk:hover { color:var(--green2)!important; border-color:var(--green); text-decoration:none!important; }
 
     /* ─── hero ───────────────────────────────────────────── */
     section.hero { padding:56px 0 48px; }
@@ -161,7 +189,7 @@
       padding:5px 10px; border-bottom:1px solid var(--border);
       font-size:10px; text-transform:uppercase; letter-spacing:.08em;
     }
-    .modes-table td { padding:8px 10px; border-bottom:1px solid rgba(28,33,48,.5); vertical-align:top; }
+    .modes-table td { padding:8px 10px; border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent); vertical-align:top; }
     .modes-table tr:last-child td { border-bottom:none; }
     .modes-table tr:hover td { background:var(--bg2); }
     .modes-table td.cmd code { color:var(--green); background:rgba(63,185,80,.07); padding:2px 7px; border-radius:3px; font-size:12px; }
@@ -197,12 +225,15 @@
       border-bottom:1px solid var(--border); font-size:11px; color:var(--text-dim);
     }
     .code-head .fname { margin-left:auto; }
-    .dr { width:8px; height:8px; border-radius:50%; background:#5a3535; }
-    .dy { width:8px; height:8px; border-radius:50%; background:#4e4224; }
-    .dg { width:8px; height:8px; border-radius:50%; background:#2d4f31; }
+    .dr { width:8px; height:8px; border-radius:50%; background:#f87171; }
+    .dy { width:8px; height:8px; border-radius:50%; background:#fbbf24; }
+    .dg { width:8px; height:8px; border-radius:50%; background:#4ade80; }
+    [data-theme="dark"] .dr { background:#5a3535; }
+    [data-theme="dark"] .dy { background:#4e4224; }
+    [data-theme="dark"] .dg { background:#2d4f31; }
     .code-body { padding:14px; overflow-x:auto; }
     .code-body pre { margin:0; font-size:12.5px; }
-    .st { color:#7aad8c; }  /* muted green for strings */
+    .st { color:var(--string); }  /* muted green for strings */
 
     /* ─── docs grid ──────────────────────────────────────── */
     .docs-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(185px,1fr)); gap:7px; }
@@ -250,8 +281,9 @@
       font-family:var(--font); cursor:pointer; text-decoration:none!important;
       border:1px solid transparent; transition:all .15s;
     }
-    .btn-primary { background:var(--green); color:#0c0c0f; font-weight:700; border-color:var(--green); }
-    .btn-primary:hover { background:#4ec862; }
+    .btn-primary { background:var(--green); color:#fff; font-weight:700; border-color:var(--green); }
+    [data-theme="dark"] .btn-primary { color:#0c0c0f; }
+    .btn-primary:hover { background:var(--green2); }
     .btn-ghost { border-color:var(--border); color:var(--text); }
     .btn-ghost:hover { border-color:var(--border2); color:var(--text-hi); }
 
@@ -271,6 +303,9 @@
     @media (max-width:600px) {
       .ascii-logo { font-size:8px; }
       .nav-links  { display:none; }
+      nav .wrap   { gap:8px; }
+      .nav-discord, .nav-gh { font-size:0; gap:0; padding:4px 7px; }
+      .nav-theme .nav-label { display:none; }
       .diff-grid  { grid-template-columns:1fr; }
       .docs-grid  { grid-template-columns:1fr 1fr; }
     }
@@ -289,12 +324,13 @@
     <div class="nav-links">
       <a href="#what">what</a>
       <a href="#demo">demo</a>
-      <a href="#desktop">desktop</a>
       <a href="#modes">modes</a>
       <a href="#install">install</a>
       <a href="#docs">docs</a>
       <a href="#changelog">changelog</a>
     </div>
+    <button class="nav-theme" id="theme" type="button" aria-label="switch light / dark" data-dark="☾ dark" data-light="☀ light"><span class="nav-ico">☾</span><span class="nav-label">dark</span></button>
+    <a href="/aar-desktop/" class="nav-desk" title="aar desktop – aar for everyone on windows, no terminal">aar desktop &rarr;</a>
     <a href="https://discord.gg/xYJNHJV7Bh" class="nav-discord" target="_blank" rel="noopener">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.001.022.015.04.033.05a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
       Discord
@@ -320,12 +356,12 @@
       <span class="dot">●</span> adaptive action &amp; reasoning &nbsp;·&nbsp; v0.5.2 &nbsp;·&nbsp; apache 2.0 &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; no telemetry
     </div>
 
-    <h1 class="reveal">built a lightweight AI agent.</h1>
+    <h1 class="reveal">a lightweight AI agent for your terminal and ide.</h1>
 
     <p class="hero-sub reveal">
-      open source python. ~80-line core loop. swap providers mid-session.<br>
+      writes code, runs commands, researches and fixes &mdash; with any model, local or cloud.<br>
       does what claude code, codex, and pi mono do &mdash; maybe a bit more.<br>
-      if you want something you can actually read and modify, might be useful.
+      open source python with a ~80-line core loop &mdash; and a documented agent framework you can build on.
     </p>
 
     <div class="install-box reveal">
@@ -376,30 +412,6 @@
   </div>
 </section>
 
-<!-- ═══ Desktop ═════════════════════════════════════════════ -->
-<section id="desktop">
-  <div class="wrap">
-    <div class="sec-label reveal">aar desktop</div>
-    <h2 class="sec-title reveal">aar for everyone on windows.</h2>
-    <p class="sec-desc reveal">
-      no terminal needed. aar desktop puts aar into a small eagle in the corner of the screen.
-      ask in plain words &mdash; it opens programs, clicks, types, reads documents and finds photos by what is in them.
-      it asks before it changes anything. one installer, runs locally with ollama.
-    </p>
-
-    <div class="demo-row reveal">
-      <div class="demo-frame">
-        <img src="/aar-desktop/img/en/aar-desktop.gif" alt="aar desktop paints a sunset in paint" loading="lazy"/>
-      </div>
-    </div>
-
-    <div class="btn-row reveal" style="justify-content:flex-start; margin-top:18px;">
-      <a href="/aar-desktop/" class="btn btn-primary">aar desktop &rarr;</a>
-      <a href="https://github.com/fischerf/aar-desktop" class="btn btn-ghost" target="_blank" rel="noopener">github.com/fischerf/aar-desktop</a>
-    </div>
-  </div>
-</section>
-
 <!-- ═══ What ════════════════════════════════════════════════ -->
 <section id="what">
   <div class="wrap">
@@ -408,6 +420,10 @@
     <p class="sec-desc reveal">
       most agent frameworks are opaque. aar isn't. open <code>agent/core/loop.py</code> and read the whole thing.
       no magic, no framework soup. extend it to fit how you actually work.
+    </p>
+    <p class="sec-desc reveal">
+      use it as it is, or build on it: aar is also an open source agent framework &mdash; embed it as a python library,
+      serve it over http, add tools and extensions. every part is documented in <a href="#docs">docs/</a>.
     </p>
 
     <div class="diff-grid reveal">
@@ -618,7 +634,10 @@
   <div class="wrap">
     <div class="sec-label reveal">docs</div>
     <h2 class="sec-title reveal">documentation.</h2>
-    <p class="sec-desc reveal">all in <code>docs/</code> &mdash; plain markdown, no external hosting.</p>
+    <p class="sec-desc reveal">
+      all in <code>docs/</code> &mdash; plain markdown, no external hosting. for using aar, and for building your own agent on top of it
+      (python api, web api, extensions, custom tools).
+    </p>
 
     <div class="docs-grid reveal">
       <a class="doc-link" href="https://github.com/fischerf/aar/blob/main/docs/architecture.md" target="_blank" rel="noopener">
@@ -776,6 +795,30 @@
   </div>
 </section>
 
+<!-- ═══ Desktop (sister project, after the changelog) ═════ -->
+<section id="desktop">
+  <div class="wrap">
+    <div class="sec-label reveal">not a developer? &mdash; aar desktop</div>
+    <h2 class="sec-title reveal">aar for everyone on windows.</h2>
+    <p class="sec-desc reveal">
+      a separate app built on aar. no terminal needed: aar desktop puts aar into a small eagle in the corner of the screen.
+      ask in plain words &mdash; it opens programs, clicks, types, reads documents and finds photos by what is in them.
+      it asks before it changes anything. one installer, runs locally with ollama.
+    </p>
+
+    <div class="demo-row reveal">
+      <div class="demo-frame">
+        <img src="/aar-desktop/img/en/aar-desktop.gif" alt="aar desktop paints a sunset in paint" loading="lazy"/>
+      </div>
+    </div>
+
+    <div class="btn-row reveal" style="justify-content:flex-start; margin-top:18px;">
+      <a href="/aar-desktop/" class="btn btn-primary">aar desktop &rarr;</a>
+      <a href="https://github.com/fischerf/aar-desktop" class="btn btn-ghost" target="_blank" rel="noopener">github.com/fischerf/aar-desktop</a>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ CTA ════════════════════════════════════════════════ -->
 <section>
   <div class="wrap">
@@ -812,11 +855,29 @@
       <a href="https://github.com/fischerf/aar/issues" target="_blank" rel="noopener">Issues</a>
       <a href="https://github.com/fischerf/aar/blob/main/docs/architecture.md" target="_blank" rel="noopener">Docs</a>
       <a href="https://discord.gg/xYJNHJV7Bh" target="_blank" rel="noopener">Discord</a>
+      <a href="/aar-desktop/">Aar Desktop</a>
     </div>
   </div>
 </footer>
 
 <script>
+  /* ── theme (light default) ────────────────────────────── */
+  const root = document.documentElement, themeBtn = document.getElementById('theme');
+  function syncTheme() {
+    const dark = root.getAttribute('data-theme') === 'dark';
+    const [ico, label] = (dark ? themeBtn.dataset.light : themeBtn.dataset.dark).split(' ');
+    themeBtn.querySelector('.nav-ico').textContent = ico;
+    themeBtn.querySelector('.nav-label').textContent = label;
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#0c0c0f' : '#fbfaf8';
+  }
+  themeBtn.addEventListener('click', () => {
+    const dark = root.getAttribute('data-theme') !== 'dark';
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    try { localStorage.setItem('aar-desktop-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    syncTheme();
+  });
+  syncTheme();
+
   /* ── tab switching ────────────────────────────────────── */
   function switchTab(btn, id) {
     const box = btn.closest('.install-box');
@@ -846,4 +907,3 @@
 </script>
 </body>
 </html>
-""</div>""</span>""""""
