@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHA-256 inside a looped transformer: step by step</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="title">
+      <h1>SHA-256 inside a looped transformer</h1>
+      <p class="sub">A transformer whose weights are written by formula (no training) computes SHA-256 bit-exactly. This page
+        runs it in your browser, checks every answer against a conventional SHA-256, and lets you zoom from the digest down
+        to a single ReLU unit on a single token.</p>
+    </div>
+    <form id="controls" autocomplete="off">
+      <label class="grow">Text
+        <textarea id="text" rows="2" spellcheck="false">abc</textarea>
+      </label>
+      <div class="ctl-col">
+        <label>Network <select id="net"></select></label>
+        <label>Arithmetic <select id="precision">
+          <option value="f64">float64 (like the runner's numpy backend)</option>
+          <option value="f32">float32, emulated (Math.fround after every step)</option>
+        </select></label>
+      </div>
+      <div class="ctl-col">
+        <button type="submit" id="runBtn">Run</button>
+        <button type="button" id="stopBtn" disabled>Stop</button>
+      </div>
+      <div class="progress"><div id="bar"></div><span id="status">ready</span></div>
+    </form>
+    <div id="examples">Examples:
+      <button data-t="abc">abc</button>
+      <button data-t="">(empty)</button>
+      <button data-t="The quick brown fox jumps over the lazy dog">quick brown fox</button>
+      <button data-t="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">55 × x (1 block)</button>
+      <button data-t="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">56 × x (2 blocks)</button>
+      <button data-t="Grüße aus München — 日本語 🙂">UTF-8</button>
+    </div>
+  </header>
+
+  <nav id="tabs">
+    <button data-view="overview" class="on"><b>1</b> Overview</button>
+    <button data-view="state"><b>2</b> Network state</button>
+    <button data-view="loop"><b>3</b> Inside one loop</button>
+    <button data-view="weights"><b>4</b> Weights</button>
+    <button data-view="about"><b>?</b> About</button>
+    <span class="tab-legend"><span class="src net">transformer</span> this work
+      <span class="src ref">reference</span> conventional SHA-256, for comparison</span>
+  </nav>
+
+  <div id="loopnav" class="hidden">
+    <div class="navrow">
+      <button data-step="first" title="first loop (Home)">⏮</button>
+      <button data-step="-64" title="previous block (PgUp)">−64</button>
+      <button data-step="-1" title="previous loop (←)">◀</button>
+      <input type="range" id="loopSlider" min="0" max="0" value="0">
+      <button data-step="1" title="next loop (→)">▶</button>
+      <button data-step="64" title="next block (PgDn)">+64</button>
+      <button data-step="last" title="last loop (End)">⏭</button>
+      <span id="loopLabel"></span>
+    </div>
+    <div id="resultbar"></div>
+  </div>
+
+  <main>
+    <section id="view-overview" class="view on"></section>
+    <section id="view-state" class="view"></section>
+    <section id="view-loop" class="view"></section>
+    <section id="view-weights" class="view"></section>
+    <section id="view-about" class="view"></section>
+  </main>
+
+  <footer>© 2026 <a href="https://fischerf.github.io/">Florian Fischer</a> · All rights reserved ·
+    Builds on <a href="https://github.com/mbzuai-oryx/LoopedWSP">LoopedWSP</a> by MBZUAI (MIT license): its network
+    format, and its runner, whose forward pass <code>engine.js</code> re-implements.</footer>
+</div>
+
+<div id="tip" class="hidden"></div>
+
+<script src="net_k8.js"></script>
+<script src="net_k32.js"></script>
+<script src="net_k1.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
