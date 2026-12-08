@@ -101,7 +101,7 @@
   <div class="wrap hero-grid">
     <div>
       <div class="hero-badge reveal">
-        <span class="dot">●</span> windows 11 + linux &nbsp;·&nbsp; v0.1.9 preview &nbsp;·&nbsp; runs locally &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; built on <a href="/aar/">aar</a>
+        <span class="dot">●</span> windows 11 + linux &nbsp;·&nbsp; v0.1.10 preview &nbsp;·&nbsp; runs locally &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; built on <a href="/aar/">aar</a>
       </div>
       <h1 class="reveal">a little eagle on your desktop<br/>that <em>actually gets things done.</em></h1>
       <p class="hero-sub reveal">
@@ -121,35 +121,35 @@
         <div class="ipanel on" id="tab-setup">
           <div class="icomment"># per user, no admin rights — brings aar + python with it</div>
           <div class="iline" onclick="copyCmd(this)" title="click to copy">
-            <span class="ps">&gt;</span><span class="ic">Aar_0.1.9_x64-setup.exe</span><button class="copy-btn">copy</button>
+            <span class="ps">&gt;</span><span class="ic">Aar_0.1.10_x64-setup.exe</span><button class="copy-btn">copy</button>
           </div>
         </div>
         <div class="ipanel" id="tab-appimage">
           <div class="icomment"># linux preview, brings aar + python with it — remote-controlling other programs (clicking, typing) is windows-only for now</div>
           <div class="icomment"># one file for any distribution (won't start? install the libfuse2 package)</div>
           <div class="iline" onclick="copyCmd(this)" title="click to copy">
-            <span class="ps">$</span><span class="ic">curl -LO https://github.com/fischerf/aar-desktop/releases/download/v0.1.9/Aar_0.1.9_amd64.AppImage &amp;&amp; chmod +x Aar_0.1.9_amd64.AppImage &amp;&amp; ./Aar_0.1.9_amd64.AppImage</span><button class="copy-btn">copy</button>
+            <span class="ps">$</span><span class="ic">curl -LO https://github.com/fischerf/aar-desktop/releases/download/v0.1.10/Aar_0.1.10_amd64.AppImage &amp;&amp; chmod +x Aar_0.1.10_amd64.AppImage &amp;&amp; ./Aar_0.1.10_amd64.AppImage</span><button class="copy-btn">copy</button>
           </div>
         </div>
         <div class="ipanel" id="tab-rpm">
           <div class="icomment"># linux preview, brings aar + python with it — remote-controlling other programs (clicking, typing) is windows-only for now</div>
           <div class="icomment"># fedora — opensuse: zypper instead of dnf</div>
           <div class="iline" onclick="copyCmd(this)" title="click to copy">
-            <span class="ps">$</span><span class="ic">sudo dnf install https://github.com/fischerf/aar-desktop/releases/download/v0.1.9/Aar-0.1.9-1.x86_64.rpm</span><button class="copy-btn">copy</button>
+            <span class="ps">$</span><span class="ic">sudo dnf install https://github.com/fischerf/aar-desktop/releases/download/v0.1.10/Aar-0.1.10-1.x86_64.rpm</span><button class="copy-btn">copy</button>
           </div>
         </div>
         <div class="ipanel" id="tab-targz">
           <div class="icomment"># linux preview, brings aar + python with it — remote-controlling other programs (clicking, typing) is windows-only for now</div>
           <div class="icomment"># unpack to ~ and add to the application menu</div>
           <div class="iline" onclick="copyCmd(this)" title="click to copy">
-            <span class="ps">$</span><span class="ic">curl -L https://github.com/fischerf/aar-desktop/releases/download/v0.1.9/Aar_0.1.9_x86_64.tar.gz | tar -xz -C ~ &amp;&amp; ~/Aar_0.1.9_x86_64/install.sh</span><button class="copy-btn">copy</button>
+            <span class="ps">$</span><span class="ic">curl -L https://github.com/fischerf/aar-desktop/releases/download/v0.1.10/Aar_0.1.10_x86_64.tar.gz | tar -xz -C ~ &amp;&amp; ~/Aar_0.1.10_x86_64/install.sh</span><button class="copy-btn">copy</button>
           </div>
         </div>
       </div>
       <div class="btn-row hero-dl reveal">
-        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.9/Aar_0.1.9_x64-setup.exe" class="btn btn-primary">download v0.1.9</a>
-        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.9" class="btn btn-ghost" target="_blank" rel="noopener">release notes</a>
-        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.9" class="btn btn-ghost" target="_blank" rel="noopener">linux (preview)</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.10/Aar_0.1.10_x64-setup.exe" class="btn btn-primary">download v0.1.10</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.10" class="btn btn-ghost" target="_blank" rel="noopener">release notes</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/tag/v0.1.10" class="btn btn-ghost" target="_blank" rel="noopener">linux (preview)</a>
       </div>
     </div>
     <div class="hero-mascot reveal" aria-hidden="true">
@@ -315,7 +315,7 @@
     <div class="step reveal">
       <div class="step-num"><span>01</span> run the installer</div>
       <div class="term">
-        <div class="ln"><span class="ps">&gt;</span><span class="tc">Aar_0.1.9_x64-setup.exe</span></div>
+        <div class="ln"><span class="ps">&gt;</span><span class="tc">Aar_0.1.10_x64-setup.exe</span></div>
         <div class="ok">✓ installed to %LOCALAPPDATA%\Aar &mdash; no admin rights</div>
       </div>
       <div class="step-note">per user. brings aar, python and the windows desktop server. <code>/S</code> installs silently. for now: try it in a vm or the windows sandbox first.</div>
@@ -382,7 +382,7 @@
       <p>aar desktop is built on aar &mdash; open source, apache 2.0.</p>
       <p class="cta-warn">early preview &mdash; try it in a virtual machine or the windows sandbox first.</p>
       <div class="btn-row">
-        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.9/Aar_0.1.9_x64-setup.exe" class="btn btn-primary">download</a>
+        <a href="https://github.com/fischerf/aar-desktop/releases/download/v0.1.10/Aar_0.1.10_x64-setup.exe" class="btn btn-primary">download</a>
         <a href="/aar/" class="btn btn-ghost">about aar</a>
         <a href="https://discord.gg/xYJNHJV7Bh" class="btn btn-ghost" target="_blank" rel="noopener">Discord</a>
       </div>

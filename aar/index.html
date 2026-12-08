@@ -353,7 +353,7 @@
 ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝</pre>
 
     <div class="hero-badge reveal">
-      <span class="dot">●</span> adaptive action &amp; reasoning &nbsp;·&nbsp; v0.5.2 &nbsp;·&nbsp; apache 2.0 &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; no telemetry
+      <span class="dot">●</span> adaptive action &amp; reasoning &nbsp;·&nbsp; v0.5.3 &nbsp;·&nbsp; apache 2.0 &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; no telemetry
     </div>
 
     <h1 class="reveal">a lightweight AI agent for your terminal and ide.</h1>
@@ -704,7 +704,17 @@
     </p>
 
     <div class="cl-item reveal">
-      <div class="cl-ver">v0.5.2 <span class="cl-tag">latest</span></div>
+      <div class="cl-ver">v0.5.3 <span class="cl-tag">latest</span></div>
+      <div class="cl-date">2026-12-08</div>
+      <ul class="cl-list">
+        <li><strong><code>read_timeout</code> works with openai 3.x</strong> &mdash; the <code>openai</code> provider passed an <code>httpx.Timeout</code>, which openai 3.x (built on <code>httpx2</code>) rejects; every prompt failed with <code>TypeError: Invalid timeout</code></li>
+        <li><strong>Quiet logs</strong> &mdash; <code>httpx2</code> request lines of the openai, anthropic and google-genai SDKs stay out of the log below DEBUG</li>
+        <li><strong>Upper bounds for the provider SDKs</strong> &mdash; <code>openai&lt;4</code>, <code>anthropic&lt;3</code>, <code>google-genai&lt;4</code>, <code>httpx&lt;1</code>, <code>pydantic&lt;3</code>: a new major version only arrives after it has been tested</li>
+      </ul>
+    </div>
+
+    <div class="cl-item old reveal">
+      <div class="cl-ver">v0.5.2</div>
       <div class="cl-date">2026-12-07</div>
       <ul class="cl-list">
         <li><strong>A full context window no longer ends the run</strong> &mdash; when the server rejects the prompt as too long, or an answer stops at the window, aar compacts the session and runs the step again</li>
