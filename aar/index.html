@@ -353,7 +353,7 @@
 ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝</pre>
 
     <div class="hero-badge reveal">
-      <span class="dot">●</span> adaptive action &amp; reasoning &nbsp;·&nbsp; v0.5.3 &nbsp;·&nbsp; apache 2.0 &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; no telemetry
+      <span class="dot">●</span> adaptive action &amp; reasoning &nbsp;·&nbsp; v0.5.5 &nbsp;·&nbsp; apache 2.0 &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; no telemetry
     </div>
 
     <h1 class="reveal">a lightweight AI agent for your terminal and ide.</h1>
@@ -704,7 +704,28 @@
     </p>
 
     <div class="cl-item reveal">
-      <div class="cl-ver">v0.5.3 <span class="cl-tag">latest</span></div>
+      <div class="cl-ver">v0.5.5 <span class="cl-tag">latest</span></div>
+      <div class="cl-date">2026-12-12</div>
+      <ul class="cl-list">
+        <li><strong><code>windows</code> sandbox: other names of a protected folder</strong> &mdash; a junction, link, <code>subst</code> drive or short name of the home folder is resolved first and refused like the folder itself</li>
+        <li><strong>Existing folders inside system folders</strong> &mdash; a folder with files inside <code>Windows</code>, <code>Program Files</code>, <code>ProgramData</code> or <code>AppData</code> is never labelled, also not with <code>allow_existing_workspace</code></li>
+        <li><strong>Workspace of an older aar</strong> &mdash; a sandbox folder that already carries its own Low label is used as it is instead of being refused</li>
+      </ul>
+    </div>
+
+    <div class="cl-item old reveal">
+      <div class="cl-ver">v0.5.4</div>
+      <div class="cl-date">2026-12-12</div>
+      <ul class="cl-list">
+        <li><strong>The <code>windows</code> sandbox no longer labels the home folder</strong> &mdash; its Low integrity label spread through the whole profile and broke installers; now only a new or empty folder is labelled, never the profile, its known folders, system folders or drive roots</li>
+        <li><strong>Asked before the first permission change</strong> &mdash; before the sandbox labels a folder, aar asks; <code>sandbox auto</code> means <code>local</code> on Windows; <code>aar sandbox repair</code> removes a label an older version set</li>
+        <li><strong>PowerShell deny-list</strong> &mdash; blocks permission changes (<code>icacls</code>, <code>takeown</code>, <code>Set-Acl</code>), elevation (<code>-Verb RunAs</code>, <code>runas</code>, <code>sudo</code>) and writes to <code>HKLM</code></li>
+        <li><strong>Safety profile for host apps</strong> &mdash; <code>AAR_SAFETY_PROFILE=desktop</code> keeps approvals, deny-lists and sandbox <code>local</code> whatever the shared config says; <code>AAR_EXTRA_ALLOWED_PATHS</code> opens named folders to the file tools</li>
+      </ul>
+    </div>
+
+    <div class="cl-item old reveal">
+      <div class="cl-ver">v0.5.3</div>
       <div class="cl-date">2026-12-08</div>
       <ul class="cl-list">
         <li><strong><code>read_timeout</code> works with openai 3.x</strong> &mdash; the <code>openai</code> provider passed an <code>httpx.Timeout</code>, which openai 3.x (built on <code>httpx2</code>) rejects; every prompt failed with <code>TypeError: Invalid timeout</code></li>
