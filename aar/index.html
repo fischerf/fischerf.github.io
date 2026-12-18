@@ -353,7 +353,7 @@
 ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝</pre>
 
     <div class="hero-badge reveal">
-      <span class="dot">●</span> adaptive action &amp; reasoning &nbsp;·&nbsp; v0.5.5 &nbsp;·&nbsp; apache 2.0 &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; no telemetry
+      <span class="dot">●</span> adaptive action &amp; reasoning &nbsp;·&nbsp; v0.5.6 &nbsp;·&nbsp; apache 2.0 &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; no telemetry
     </div>
 
     <h1 class="reveal">a lightweight AI agent for your terminal and ide.</h1>
@@ -704,7 +704,19 @@
     </p>
 
     <div class="cl-item reveal">
-      <div class="cl-ver">v0.5.5 <span class="cl-tag">latest</span></div>
+      <div class="cl-ver">v0.5.6 <span class="cl-tag">latest</span></div>
+      <div class="cl-date">2026-12-18</div>
+      <ul class="cl-list">
+        <li><strong>Long runs keep going</strong> &mdash; the repetition guard compares a prefix plus a hash of each argument, so different scripts that only start alike are no longer stopped as a loop</li>
+        <li><strong>Cut-off output is reported</strong> &mdash; a timed-out <code>bash</code> or <code>powershell</code> command returns the end of its output and is really stopped; a response cut off by <code>max_tokens</code> while streaming from an OpenAI-compatible server is continued</li>
+        <li><strong><code>bash</code> runs bash</strong> &mdash; on Linux and macOS instead of <code>/bin/sh</code> (dash on Debian and Ubuntu), and the system prompt names the shell</li>
+        <li><strong>Email addresses stay in the prompt</strong> &mdash; <code>user@example.com</code>, <code>git@host:repo.git</code> or <code>@app.route</code> were taken for <code>@file</code> attachments and cut out</li>
+        <li><strong><code>/effort</code> over ACP</strong> &mdash; editors list it with the other slash commands, and the reasoning-effort selector shows the real levels of the active model, also for OpenAI-compatible profiles</li>
+      </ul>
+    </div>
+
+    <div class="cl-item old reveal">
+      <div class="cl-ver">v0.5.5</div>
       <div class="cl-date">2026-12-12</div>
       <ul class="cl-list">
         <li><strong><code>windows</code> sandbox: other names of a protected folder</strong> &mdash; a junction, link, <code>subst</code> drive or short name of the home folder is resolved first and refused like the folder itself</li>
