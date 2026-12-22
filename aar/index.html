@@ -353,7 +353,7 @@
 ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝</pre>
 
     <div class="hero-badge reveal">
-      <span class="dot">●</span> adaptive action &amp; reasoning &nbsp;·&nbsp; v0.5.6 &nbsp;·&nbsp; apache 2.0 &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; no telemetry
+      <span class="dot">●</span> adaptive action &amp; reasoning &nbsp;·&nbsp; v0.5.7 &nbsp;·&nbsp; apache 2.0 &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; no telemetry
     </div>
 
     <h1 class="reveal">a lightweight AI agent for your terminal and ide.</h1>
@@ -704,7 +704,21 @@
     </p>
 
     <div class="cl-item reveal">
-      <div class="cl-ver">v0.5.6 <span class="cl-tag">latest</span></div>
+      <div class="cl-ver">v0.5.7 <span class="cl-tag">latest</span></div>
+      <div class="cl-date">2026-12-22</div>
+      <ul class="cl-list">
+        <li><strong>Long output keeps its end</strong> &mdash; the start and the end of a long tool result stay, so the error at the end of a build or test run is no longer lost; command output has its own limit, <code>tools.max_command_output_chars</code></li>
+        <li><strong><code>read_file</code> opens images</strong> &mdash; PNG, JPEG, GIF and WebP files reach models with vision as images</li>
+        <li><strong>Project guide in the prompt</strong> &mdash; aar loads <code>AGENTS.md</code>, else <code>CLAUDE.md</code>, from the working directory; <code>project_doc_files</code> names other files or switches it off</li>
+        <li><strong><code>aar run</code> finishes instead of asking</strong> &mdash; the model knows that nobody will answer, makes assumptions and names them in its report</li>
+        <li><strong>Compaction inside the conversation</strong> &mdash; with <code>compaction.summarize_in_conversation</code> the summary is based on the full tool results and a local server reuses its KV cache (off by default)</li>
+        <li><strong>Much smaller session files</strong> &mdash; stream chunks of finished responses are no longer saved</li>
+        <li><strong><code>{a,b}</code> in glob patterns</strong> &mdash; <code>find_files</code> and <code>grep</code> accept <code>**/*.{ts,tsx}</code></li>
+      </ul>
+    </div>
+
+    <div class="cl-item old reveal">
+      <div class="cl-ver">v0.5.6</div>
       <div class="cl-date">2026-12-18</div>
       <ul class="cl-list">
         <li><strong>Long runs keep going</strong> &mdash; the repetition guard compares a prefix plus a hash of each argument, so different scripts that only start alike are no longer stopped as a loop</li>
