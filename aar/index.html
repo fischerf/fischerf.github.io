@@ -353,7 +353,7 @@
 ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝</pre>
 
     <div class="hero-badge reveal">
-      <span class="dot">●</span> adaptive action &amp; reasoning &nbsp;·&nbsp; v0.5.7 &nbsp;·&nbsp; apache 2.0 &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; no telemetry
+      <span class="dot">●</span> adaptive action &amp; reasoning &nbsp;·&nbsp; v0.5.8 &nbsp;·&nbsp; apache 2.0 &nbsp;·&nbsp; made in the eu &nbsp;·&nbsp; no telemetry
     </div>
 
     <h1 class="reveal">a lightweight AI agent for your terminal and ide.</h1>
@@ -704,7 +704,16 @@
     </p>
 
     <div class="cl-item reveal">
-      <div class="cl-ver">v0.5.7 <span class="cl-tag">latest</span></div>
+      <div class="cl-ver">v0.5.8 <span class="cl-tag">latest</span></div>
+      <div class="cl-date">2026-12-23</div>
+      <ul class="cl-list">
+        <li><strong><code>aar acp --vision</code></strong> &mdash; a host app that knows whether the model sees images says so (also <code>--no-vision</code> or <code>AAR_VISION=1</code> / <code>0</code>); until now aar guessed from the model name, so a local vision model never got the images of tools</li>
+        <li><strong><code>paint_draw</code> returns the picture</strong> &mdash; next to the colour map, so a model with vision looks at its drawing and improves it</li>
+      </ul>
+    </div>
+
+    <div class="cl-item old reveal">
+      <div class="cl-ver">v0.5.7</div>
       <div class="cl-date">2026-12-22</div>
       <ul class="cl-list">
         <li><strong>Long output keeps its end</strong> &mdash; the start and the end of a long tool result stay, so the error at the end of a build or test run is no longer lost; command output has its own limit, <code>tools.max_command_output_chars</code></li>
